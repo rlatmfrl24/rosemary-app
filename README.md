@@ -8,10 +8,12 @@ An Electron application with React and TypeScript
 
 ## Project Setup
 
+Use pnpm 10.34.9 with Node.js 22 LTS (22.13 or later) or a newer LTS release.
+
 ### Install
 
 ```bash
-$ pnpm install
+$ pnpm install --frozen-lockfile
 ```
 
 ### Development
@@ -21,6 +23,8 @@ $ pnpm dev
 ```
 
 ### Build
+
+Build commands install the dependencies from `pnpm-lock.yaml` before type-checking and packaging.
 
 ```bash
 # For windows

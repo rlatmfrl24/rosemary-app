@@ -9,3 +9,22 @@ onlyBuiltDependencies:
 
 ignoredBuiltDependencies:
   - "@tailwindcss/oxide"
+
+# Keep the patched glob and tar releases compatible with the ASAR and header-install callers.
+overrides:
+  "@electron/asar@3.4.1>glob": "14.0.8"
+  "@electron/universal@2.0.3>minimatch": "11.0.10"
+  "app-builder-lib@26>minimatch": "11.0.10"
+  "app-builder-lib@26>tar": "8.1.4"
+  "node-gyp@12.4.0>tar": "8.1.4"
+
+# Rosemary uses NSIS for Windows installers.
+packageExtensions:
+  "app-builder-lib@26.18.1":
+    peerDependenciesMeta:
+      electron-builder-squirrel-windows:
+        optional: true
+
+patchedDependencies:
+  '@electron/asar@3.4.1': patches/@electron__asar@3.4.1.patch
+  node-gyp@12.4.0: patches/node-gyp@12.4.0.patch

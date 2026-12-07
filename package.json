@@ -1,6 +1,10 @@
 {
 	"name": "rosemary-app",
-	"version": "8.4.11",
+	"version": "8.4.12",
+	"packageManager": "pnpm@10.34.9",
+	"engines": {
+		"node": "^22.13.0 || >=23.5.0"
+	},
 	"description": "An Electron application with React and TypeScript",
 	"main": "./out/main/index.js",
 	"author": "example.com",
@@ -23,13 +27,13 @@
 		"smoke:start": "pnpm run build && node scripts/smoke-electron-start.mjs",
 		"start": "electron-vite preview",
 		"dev": "electron-vite dev",
-		"build": "pnpm run typecheck && electron-vite build",
+		"build": "pnpm install --frozen-lockfile --prod=false && pnpm run typecheck && electron-vite build",
 		"rebuild:native": "electron-builder install-app-deps",
 		"build:unpack": "pnpm run build && electron-builder --dir",
 		"build:win": "pnpm run build && electron-builder --win",
 		"build:win:setup": "pnpm run build:win && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-latest-windows-setup.ps1",
-		"build:mac": "electron-vite build && electron-builder --mac",
-		"build:linux": "electron-vite build && electron-builder --linux"
+		"build:mac": "pnpm run build && electron-builder --mac",
+		"build:linux": "pnpm run build && electron-builder --linux"
 	},
 	"dependencies": {
 		"@electron-toolkit/utils": "^4.0.0",
@@ -37,18 +41,17 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.5.15",
-		"@electron-toolkit/tsconfig": "^2.0.0",
 		"@types/node": "^26.6.3",
 		"@types/react": "^19.3.0",
 		"@types/react-dom": "^19.3.0",
 		"@vitejs/plugin-react": "^6.1.1",
-		"electron": "^44.5.1",
-		"electron-builder": "^26.15.3",
-		"electron-vite": "^5.0.0",
+		"electron": "^44.12.1",
+		"electron-builder": "^26.18.1",
+		"electron-vite": "^6.0.0",
 		"react": "^19.3.0",
 		"react-dom": "^19.3.0",
 		"typescript": "^7.0.2",
-		"vite": "^8.3.1",
+		"vite": "^8.3.8",
 		"@tailwindcss/vite": "^4.3.3",
 		"tailwindcss": "^4.3.3",
 		"daisyui": "^5.7.47"

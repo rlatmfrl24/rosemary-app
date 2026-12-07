@@ -2,17 +2,15 @@ import { spawn } from "node:child_process";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import electronPath from "electron";
 
 const projectRoot = path.resolve(import.meta.dirname, "..");
-const profilePath = await mkdtemp(path.join(tmpdir(), "rosemary-smoke-"));
-const output = [];
-let timedOut = false;
-
 const packaged = process.argv.includes("--packaged");
 const executablePath = packaged
 	? path.join(projectRoot, "dist", "win-unpacked", "rosemary-app.exe")
-	: electronPath;
+	: (await import("electron")).default;
+const profilePath = await mkdtemp(path.join(tmpdir(), "rosemary-smoke-"));
+const output = [];
+let timedOut = false;
 const child = spawn(executablePath, packaged ? [] : [projectRoot], {
 	cwd: projectRoot,
 	env: {
