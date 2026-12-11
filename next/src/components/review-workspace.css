@@ -1,0 +1,38 @@
+.review-queue-view {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-height: 0;
+	min-width: 0;
+}
+
+.review-case-list .review-case-row {
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: var(--spacing-3);
+}
+
+.review-case-copy {
+	display: grid;
+	gap: var(--spacing-1);
+	overflow-wrap: anywhere;
+}
+
+.review-case-book {
+	display: flex;
+	align-items: baseline;
+	gap: var(--spacing-2);
+}
+
+.review-case-book small {
+	white-space: nowrap;
+}
+
+.review-case-row:disabled {
+	cursor: default;
+}
+
+@media (max-width: 640px) {
+	.review-case-list .review-case-row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

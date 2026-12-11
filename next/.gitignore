@@ -1,0 +1,8 @@
+node_modules/
+dist/
+target/
+src-tauri/gen/
+.verification/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
