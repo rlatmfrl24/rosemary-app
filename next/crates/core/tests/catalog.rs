@@ -75,7 +75,7 @@ fn creates_and_reopens_the_same_real_catalog() {
     let directory = tempdir().unwrap();
     let path = directory.path().join("nested/catalog.sqlite");
     let first = Catalog::open(&path).unwrap().overview().unwrap();
-    assert_eq!(first.schema_version, 25);
+    assert_eq!(first.schema_version, 26);
     assert_eq!(first.catalog_id.len(), 32);
     assert_eq!(first.works, 0);
     assert_eq!(first.editions, 0);

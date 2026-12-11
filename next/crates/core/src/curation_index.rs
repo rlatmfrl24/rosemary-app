@@ -22,11 +22,14 @@ pub(crate) fn source_fact(
         id,
         token: token.map(|t| t.to_ascii_lowercase()),
         parent: text(v, &["parent_gid", "parentGalleryId"]),
-        parent_token: text(v, &["parent_key", "parentToken"]).map(|s| s.to_ascii_lowercase()),
+        parent_token: text(v, &["parent_key", "parentToken", "parent_token"])
+            .map(|s| s.to_ascii_lowercase()),
         current: text(v, &["current_gid", "currentGalleryId"]),
-        current_token: text(v, &["current_key", "currentToken"]).map(|s| s.to_ascii_lowercase()),
+        current_token: text(v, &["current_key", "currentToken", "current_token"])
+            .map(|s| s.to_ascii_lowercase()),
         first: text(v, &["first_gid", "firstGalleryId"]),
-        first_token: text(v, &["first_key", "firstToken"]).map(|s| s.to_ascii_lowercase()),
+        first_token: text(v, &["first_key", "firstToken", "first_token"])
+            .map(|s| s.to_ascii_lowercase()),
     }
 }
 pub(crate) fn aliases(db: &Connection) -> Result<BTreeMap<String, (String, String)>, CatalogError> {

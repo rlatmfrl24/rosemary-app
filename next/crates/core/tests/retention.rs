@@ -269,7 +269,7 @@ fn schema_twelve_preview_keeps_its_explicit_review_after_upgrade() {
     drop(db);
 
     let catalog = Catalog::open(&path).unwrap();
-    assert_eq!(catalog.overview().unwrap().schema_version, 25);
+    assert_eq!(catalog.overview().unwrap().schema_version, 26);
     assert!(
         path.parent()
             .unwrap()

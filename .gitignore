@@ -1,9 +1,3 @@
-node_modules
-dist
-out
 .DS_Store
-.eslintcache
 *.log*
-
-# YoYo AI version control directory
 .yoyo/

@@ -67,7 +67,7 @@ pnpm desktop:dev
 
 `pnpm desktop:dev`는 Vite와 실제 Tauri를 실행한다. 앱은 창을 숨긴 상태로 시작하며 자동 수집을 건너뛴다. 종료하려면 터미널에서 `Ctrl+C`를 누른다. 창을 직접 확인할 때는 `pnpm desktop:dev:ui`를 사용한다. 두 개발 명령은 기본적으로 Next 데이터 디렉터리 아래 `development/catalog.sqlite`를 사용한다. `ROSEMARY_DATA_DIR`를 지정하면 그 디렉터리를 사용한다. `pnpm dev`는 `127.0.0.1:17420`에서 Vite 서버만 실행한다.
 
-독립 실행 파일을 만들려면 `pnpm desktop:build`를 실행한다. 설치 패키지/배포는 아직 구성하지 않았다. 루트의 기존 Electron 명령은 계속 기존 앱을 대상으로 한다.
+독립 실행 파일을 만들려면 `pnpm desktop:build`를 실행한다. Windows 실행 파일과 CLI는 Cargo 작업 공간에서 빌드한다.
 
 CLI는 같은 카탈로그를 읽는다.
 

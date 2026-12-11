@@ -8,7 +8,7 @@ use std::{
 };
 
 pub(crate) const APPLICATION_ID: i64 = 0x52534d59;
-pub(crate) const SCHEMA_VERSION: i64 = 25;
+pub(crate) const SCHEMA_VERSION: i64 = 26;
 const OPEN_WAIT: Duration = Duration::from_secs(35);
 
 #[derive(Clone)]
@@ -256,6 +256,9 @@ impl Database {
                 tx.execute_batch(include_str!(
                     "migrations/0025_review_screening_position.sql"
                 ))?;
+            }
+            if version < 26 {
+                tx.execute_batch(include_str!("migrations/0026_legacy_revision_tokens.sql"))?;
             }
             tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
         }

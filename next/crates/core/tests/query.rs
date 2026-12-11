@@ -134,7 +134,7 @@ fn migrates_v1_without_losing_identity() {
     drop(db);
     let catalog = Catalog::open(&path).unwrap();
     assert_eq!(catalog.overview().unwrap().catalog_id, id);
-    assert_eq!(catalog.overview().unwrap().schema_version, 25);
+    assert_eq!(catalog.overview().unwrap().schema_version, 26);
     assert_eq!(catalog.detail("f").unwrap().file_id, "f");
     let backup = Connection::open_with_flags(
         dir.path().join("backups/schema-1.sqlite"),

@@ -165,6 +165,66 @@ fn source_revision_wins_over_volume_and_never_crosses_provider_or_token() {
 }
 
 #[test]
+fn restores_legacy_revision_tokens_for_previously_indexed_editions() {
+    let (_d, c) = setup();
+    for (id, title, gid, token) in [
+        ("original", "원본 제목", "1001", "aaaaaaaaaa"),
+        ("parent", "다시 쓴 작품", "1002", "bbbbbbbbbb"),
+        ("first", "독립 표지", "1003", "cccccccccc"),
+        ("current", "최종 편집", "1004", "dddddddddd"),
+    ] {
+        book(
+            &c,
+            id,
+            title,
+            "",
+            Some(("e-hentai", gid, token, serde_json::json!({}))),
+        );
+    }
+    c.refresh_curation().unwrap();
+    assert_eq!(c.relation_page("pending", 0).unwrap().total, 0);
+
+    let db = Connection::open(&c.path).unwrap();
+    for (gid, metadata) in [
+        (
+            "1001",
+            serde_json::json!({"current_gid":"1004","current_token":"dddddddddd"}),
+        ),
+        (
+            "1002",
+            serde_json::json!({"parent_gid":"1001","parent_token":"AAAAAAAAAA"}),
+        ),
+        (
+            "1003",
+            serde_json::json!({"first_gid":"1001","first_token":"aaaaaaaaaa"}),
+        ),
+    ] {
+        db.execute(
+            "UPDATE source_galleries SET metadata_json=? WHERE native_id=?",
+            params![metadata.to_string(), gid],
+        )
+        .unwrap();
+    }
+    // Simulate a version-25 catalog whose index already skipped the legacy token fields.
+    db.execute("DELETE FROM curation_dirty", []).unwrap();
+    db.pragma_update(None, "user_version", 25).unwrap();
+    drop(db);
+
+    let upgraded = Catalog::open(&c.path).unwrap();
+    upgraded.refresh_curation().unwrap();
+    let relations = upgraded.relation_page("pending", 0).unwrap();
+    assert_eq!(relations.total, 3);
+    for revision in ["parent", "first", "current"] {
+        assert!(relations.items.iter().any(|r| {
+            r.left.edition_id == "original"
+                && r.right.edition_id == revision
+                && r.suggested_kind == RelationKind::Revision
+                && r.confidence == "source"
+        }));
+    }
+}
+
+#[test]
 fn manual_rejection_and_series_survive_refresh_and_stale_approval_is_refused() {
     let (_d, c) = setup();
     book(&c, "a", "[작가] 연작 1 [Korean]", "작가", None);
