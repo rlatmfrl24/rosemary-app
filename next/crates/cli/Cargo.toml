@@ -1,0 +1,18 @@
+[package]
+name = "rosemary-cli"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "rosemary"
+path = "src/main.rs"
+
+[dependencies]
+rosemary-core = { path = "../core" }
+serde_json.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+rusqlite.workspace = true

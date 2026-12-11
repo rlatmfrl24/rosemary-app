@@ -1,0 +1,25 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+	"root": true,
+	"extends": ["../biome.json"],
+	"files": {
+		"ignoreUnknown": true,
+		"includes": [
+			"src/**",
+			"package.json",
+			"tsconfig.json",
+			"vite.config.ts",
+			"biome.json",
+			"index.html",
+			"src-tauri/tauri.conf.json",
+			"src-tauri/capabilities/*.json",
+			"!src/astryx-themes.ts",
+			"!src/themes/rosemary/rosemary.*",
+			"!target",
+			"!src-tauri/gen",
+			"!.verification",
+			"!dist",
+			"!node_modules"
+		]
+	}
+}

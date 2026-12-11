@@ -1,0 +1,37 @@
+{
+	"name": "rosemary-next",
+	"version": "0.4.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"check": "biome check .",
+		"typecheck": "tsc --noEmit",
+		"build": "pnpm typecheck && vite build",
+		"desktop:dev": "tauri dev -- -- --background",
+		"desktop:dev:ui": "tauri dev",
+		"desktop:build": "tauri build --no-bundle --features custom-protocol",
+		"test": "cargo test --workspace && node --test scripts/library-contract.test.mjs scripts/latest-request.test.mjs scripts/intake-contract.test.mjs scripts/curation-contract.test.mjs scripts/reading-contract.test.mjs scripts/personal-contract.test.mjs",
+		"smoke:desktop": "pnpm build && cargo build -p rosemary-desktop -p rosemary-cli --features rosemary-desktop/custom-protocol && node scripts/smoke-desktop.mjs && node scripts/workspace-smoke.mjs && node scripts/workspace-regressions.mjs && node scripts/quick-curation-desktop.mjs && node scripts/staged-review-desktop.mjs && node scripts/intake-launch-desktop.mjs"
+	},
+	"dependencies": {
+		"@astryxdesign/core": "0.7.16",
+		"@astryxdesign/theme-neutral": "0.7.16",
+		"@stylexjs/stylex": "0.19.2",
+		"@tauri-apps/api": "2.12.4",
+		"react": "19.3.0",
+		"react-dom": "19.3.0"
+	},
+	"devDependencies": {
+		"@astryxdesign/cli": "0.7.16",
+		"@biomejs/biome": "2.5.15",
+		"@tailwindcss/vite": "4.3.3",
+		"@tauri-apps/cli": "2.12.4",
+		"@types/react": "19.3.0",
+		"@types/react-dom": "19.3.0",
+		"@vitejs/plugin-react": "6.1.1",
+		"tailwindcss": "4.3.3",
+		"typescript": "7.0.2",
+		"vite": "8.3.1"
+	}
+}

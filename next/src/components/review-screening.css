@@ -1,0 +1,225 @@
+.review-screening {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 0;
+	height: 100%;
+	gap: var(--review-gap);
+}
+.screening-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--spacing-2) var(--spacing-3);
+}
+.screening-sort {
+	min-width: 6rem;
+}
+.screening-panes {
+	display: grid;
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+	grid-template-columns: minmax(0, 1fr);
+}
+.screening-panes[data-split="true"] {
+	grid-template-columns: minmax(0, 1fr) clamp(19rem, 32%, 29rem);
+	column-gap: var(--review-gap);
+}
+.screening-scroll,
+.screening-inspector {
+	min-width: 0;
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+	scrollbar-gutter: stable;
+	scrollbar-color: var(--color-border-emphasized) transparent;
+}
+.screening-scroll {
+	container: screening-list / inline-size;
+}
+.screening-cards {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--spacing-3);
+	margin: 0;
+	padding: 2px var(--spacing-1) 2px 2px;
+	list-style: none;
+}
+.screening-card {
+	position: relative;
+	display: grid;
+	grid-template-columns: clamp(6.5rem, 30cqi, 14rem) minmax(0, 1fr);
+	align-items: center;
+	gap: clamp(var(--spacing-3), 3cqi, var(--spacing-6));
+	min-width: 0;
+}
+.screening-card[data-cover="false"] {
+	grid-template-columns: minmax(0, 1fr);
+}
+.screening-card[data-selected="true"] {
+	background-color: var(--review-tint);
+	border-color: color-mix(
+		in srgb,
+		var(--review-accent) 58%,
+		var(--color-border)
+	);
+}
+.screening-card-content {
+	display: grid;
+	justify-items: start;
+	align-content: center;
+	gap: var(--spacing-3);
+	min-width: 0;
+}
+.screening-cover {
+	display: block;
+	inline-size: 100%;
+	aspect-ratio: 3 / 4;
+	overflow: hidden;
+	border-radius: var(--radius-element);
+	background: var(--color-background-body);
+}
+.screening-cover .book-thumbnail,
+.review-session .session-candidate-list .book-thumbnail {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 3 / 4;
+	word-break: keep-all;
+	padding: 0;
+	font-size: 12px;
+}
+.review-screening .screening-work {
+	display: grid;
+	justify-items: start;
+	gap: var(--spacing-1);
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	text-align: start;
+	font: inherit;
+	cursor: pointer;
+}
+.screening-work::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: var(--_card-radius, var(--radius-container));
+}
+.review-screening .screening-work:focus-visible {
+	outline: none;
+	box-shadow: none;
+}
+.screening-card:has(.screening-work:focus-visible) {
+	border-color: transparent;
+}
+.screening-work:focus-visible::after {
+	outline: 2px solid var(--review-accent);
+	outline-offset: -2px;
+}
+.screening-work strong {
+	font-size: clamp(1rem, 2.6cqi, 1.25rem);
+	line-height: 1.4;
+	font-weight: 650;
+	overflow-wrap: anywhere;
+}
+.screening-work:hover strong {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.screening-artist,
+.screening-file-meta {
+	color: var(--color-text-secondary);
+	overflow-wrap: anywhere;
+}
+.screening-artist {
+	font-size: 0.875rem;
+}
+.screening-file-meta {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--spacing-2);
+	margin-block-start: var(--spacing-1);
+	font-size: 0.8125rem;
+	font-variant-numeric: tabular-nums;
+}
+.screening-card :is(.review-tag-section, .screening-card-actions) {
+	position: relative;
+	max-width: 100%;
+}
+.screening-card .review-tag-list {
+	gap: var(--spacing-1);
+}
+.screening-inspector {
+	border-inline-start: 1px solid var(--color-border);
+	padding-inline-start: var(--review-gap);
+}
+.screening-inspector:focus-visible {
+	outline: 2px solid var(--review-accent);
+	outline-offset: -2px;
+}
+.screening-inspector .book-detail {
+	position: static;
+	max-height: none;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	overflow: visible;
+	padding: var(--spacing-2) var(--spacing-1);
+	gap: var(--spacing-4);
+}
+.screening-relations {
+	margin: var(--spacing-2) 0 0;
+	padding-inline-start: var(--spacing-4);
+}
+.screening-inspector .review-work-actions {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--spacing-2);
+}
+.screening-inspector .review-controls {
+	padding: 0;
+}
+.screening-detail-dialog .screening-inspector {
+	border: 0;
+	padding: 0;
+	overflow: visible;
+}
+.screening-detail-dialog .detail-close {
+	margin-inline-start: auto;
+}
+@container review-flow (max-width: 38rem) {
+	.review-screening .review-list-heading {
+		flex-wrap: wrap;
+		gap: var(--spacing-2);
+	}
+	.screening-controls {
+		gap: var(--spacing-2);
+	}
+}
+@container screening-list (max-width: 24rem) {
+	.screening-card-content {
+		gap: var(--spacing-2);
+	}
+	.screening-card {
+		gap: var(--spacing-3);
+	}
+}
+@media (max-height: 440px) {
+	.workspace-content[data-page="review"]:has(.review-screening) {
+		overflow-y: auto;
+	}
+	.review-screening {
+		height: auto;
+		min-height: min-content;
+	}
+	.screening-scroll,
+	.screening-inspector {
+		max-height: max(15rem, 60dvh);
+	}
+}

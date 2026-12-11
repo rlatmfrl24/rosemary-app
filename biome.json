@@ -7,7 +7,7 @@
 	},
 	"files": {
 		"ignoreUnknown": false,
-		"includes": ["**", "!.yoyo", "!.yoyo", "!dist", "!dist", "!out", "!out"]
+		"includes": ["**", "!.yoyo", "!dist", "!out", "!!next"]
 	},
 	"formatter": {
 		"enabled": true,
